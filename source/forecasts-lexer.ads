@@ -27,9 +27,9 @@ private
   -- Full_Stop            : '.'
   -- Cross                : 'x'
 
-  type Token_Category is
+  type Lexer_Token_Category is
     (Number_Sign, Left_Square_Bracket, Right_Square_Bracket, Whitespace, Left_Parenthesis, Right_Parenthesis, Digit, Letter,
-     Low_Line, Quotation, Full_Stop, Cross, Other, End_Of_File);
+     Low_Line, Quotation, Full_Stop, Cross, Other, End_Of_Line, End_Of_File);
 
   type Lexer_Type is
     record
@@ -46,15 +46,18 @@ private
 
   type Lexer_Token_Type is
     record
-      Category: Token_Category;
+      Category: Lexer_Token_Category;
+      Location: File_Location;
       Value: Character;
   end record;
 
   type Parser_Token_Type is
     record
       Category: Parser_Token_Category;
-      Current_Location: File_Location;
+      Location: File_Location;
       Value: Ada.Strings.Unbounded.Unbounded_String;
   end record;
+
+  procedure Next_Token_For_Lexer(Lexer: in out Lexer_Type; Token: out Lexer_Token_Type);
 
 end Forecasts.Lexer;
